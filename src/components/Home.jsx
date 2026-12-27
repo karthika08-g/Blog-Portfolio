@@ -17,6 +17,12 @@ import P1 from "../assets/p1.jpg";
 import P2 from "../assets/p2.png";
 import P3 from "../assets/p3.png";
 
+const ROLES = [
+  "Full Stack Developer",
+  "Frontend Developer",
+  "Web Developer",
+];
+
 function Home() {
   const navigate = useNavigate();
 
@@ -24,15 +30,9 @@ function Home() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
-  const roles = [
-    "Full Stack Developer",
-    "Frontend Developer",
-    "Web Developer",
-  ];
-
   // Typing animation
   useEffect(() => {
-    const currentRole = roles[roleIndex];
+    const currentRole = ROLES[roleIndex];
     let timer;
 
     if (!deleting && role.length < currentRole.length) {
@@ -44,10 +44,12 @@ function Home() {
         setRole(currentRole.substring(0, role.length - 1));
       }, 45);
     } else if (!deleting && role.length === currentRole.length) {
-      timer = setTimeout(() => setDeleting(true), 1300);
+      timer = setTimeout(() => {
+        setDeleting(true);
+      }, 1300);
     } else if (deleting && role.length === 0) {
       setDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % roles.length);
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
     }
 
     return () => clearTimeout(timer);
@@ -66,7 +68,9 @@ function Home() {
       { threshold: 0.15 }
     );
 
-    document.querySelectorAll(".reveal").forEach((element) => {
+    const elements = document.querySelectorAll(".reveal");
+
+    elements.forEach((element) => {
       observer.observe(element);
     });
 
@@ -135,7 +139,6 @@ function Home() {
 
   return (
     <div className="portfolio">
-
       {/* Background */}
       <div className="background-glow glow-one"></div>
       <div className="background-glow glow-two"></div>
@@ -144,7 +147,6 @@ function Home() {
       {/* Hero Section */}
       <section className="hero-section" id="home">
         <div className="hero-content">
-
           <div className="hero-text">
             <p className="hero-greeting">
               <span className="greeting-line"></span>
@@ -217,7 +219,6 @@ function Home() {
               </div>
             </div>
           </div>
-
         </div>
 
         <a href="#about" className="scroll-indicator">
