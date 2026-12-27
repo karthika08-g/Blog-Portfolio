@@ -1,19 +1,193 @@
-.button-style {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    
-    background: linear-gradient(to right, #FAA116, #df7320);
-    color: #fff;
-    font-size: 16px;
-    font-weight: bold;
-    text-align: center;
-    text-decoration: none;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
+
+.premium-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(8, 9, 20, .88);
+  backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(155, 123, 255, .16);
+  transition: .3s ease;
 }
 
-.button-style:hover {
-    background: linear-gradient(to right, #ff5f3e, #fb8c4f);
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+.premium-navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9b7bff, #4b9dff, transparent);
+}
+
+.navbar-scrolled {
+  background: rgba(8, 9, 20, .97);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, .25);
+}
+
+.premium-nav-inner {
+  max-width: 1500px;
+  min-height: 85px;
+  margin: auto;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.premium-logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+}
+
+.logo-box {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #8c64ff, #287fff);
+  box-shadow: 0 0 25px rgba(124, 95, 255, .3);
+  transition: .4s;
+}
+
+.premium-logo:hover .logo-box {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.logo-name {
+  color: #f7f6ff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo-name > span {
+  color: #a78bfa;
+}
+
+.logo-name small {
+  display: block;
+  color: #85839f;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.premium-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.premium-nav-links > a {
+  position: relative;
+  padding: 12px 0;
+  color: #aaa9bd;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.premium-nav-links > a:hover,
+.premium-nav-links > a.active-link {
+  color: white;
+}
+
+.active-indicator {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #9b7bff, #4b9dff);
+}
+
+.premium-login-btn {
+  padding: 13px 21px;
+  border: 1px solid rgba(155, 123, 255, .5);
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(110deg, rgba(128, 88, 255, .9), rgba(39, 125, 255, .9));
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .35s;
+}
+
+.premium-login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(111, 83, 255, .4);
+}
+
+.premium-login-btn span {
+  margin-left: 8px;
+}
+
+.premium-menu-toggle {
+  display: none;
+  border: 1px solid rgba(155, 123, 255, .3);
+  background: rgba(25, 24, 48, .8);
+  color: white;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .premium-nav-inner {
+    min-height: 75px;
+    padding: 0 5%;
+  }
+
+  .premium-menu-toggle {
+    display: block;
+  }
+
+  .premium-nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 25px 7%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    background: rgba(8, 9, 20, .98);
+    border-bottom: 1px solid rgba(155, 123, 255, .2);
+  }
+
+  .premium-nav-links.nav-open {
+    display: flex;
+    animation: menuReveal .3s ease;
+  }
+
+  .premium-nav-links > a {
+    padding: 12px 0;
+  }
+
+  .premium-login-btn {
+    width: 100%;
+  }
+}
+
+@keyframes menuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

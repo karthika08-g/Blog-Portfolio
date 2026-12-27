@@ -1,115 +1,149 @@
-import React, { useEffect } from 'react'
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import axios from "axios"
-import Footer from './common/Footer';
+
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import Footer from "./common/Footer";
+import "./Blogs.css";
+
 function Blogs() {
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    const [blogs, setBlogs] = useState([]);
+  const fetchBlogs = async () => {
+    try {
+      const response = await axios.get(
+        "http://localhost:5000/api/blogs"
+      );
+      setBlogs(response.data);
+    } catch (error) {
+      console.log("Error fetching blogs:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    useEffect(() => {
-        window.scrollTo(0, 0);
-        axios.get("http://localhost:5000/api/blogs").then((res) => {
-            console.log(res.data)
-            setBlogs(res.data)
-        }).catch(() => {
-            console.log("Error fetching data")
-        })
-    }, [])
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    fetchBlogs();
+  }, []);
 
+  const handleLike = async (blogId) => {
+    try {
+      await axios.patch(
+        `http://localhost:5000/api/blogs/like/${blogId}`
+      );
+      fetchBlogs();
+    } catch (error) {
+      console.log("Error liking blog:", error);
+    }
+  };
 
+  return (
+    <div className="modern-blogs-page">
+      <div className="blogs-glow blogs-glow-one"></div>
+      <div className="blogs-glow blogs-glow-two"></div>
 
-    const [newTitle, setNewTitle] = useState('');
-    const [newContent, setNewContent] = useState('');
+      <section className="blogs-hero">
+        <span className="blogs-eyebrow">
+          <span className="eyebrow-line"></span>
+          IDEAS · STORIES · KNOWLEDGE
+        </span>
 
+        <h1>
+          Explore My <span>Blogs.</span>
+        </h1>
 
-    const handleLike = async (blog_id) => {
-        try {
-            const response = await axios.patch(`http://localhost:5000/api/blogs/like/${blog_id}`);
-            // After successfully updating the likes count in the backend, fetch the updated list of blogs
-            if (response.status === 200) {
-                axios.get("http://localhost:5000/api/blogs").then((res) => {
-                    console.log(res.data)
-                    setBlogs(res.data)
-                }).catch(() => {
-                    console.log("Error fetching data")
-                })
-            }
-        } catch (error) {
-            console.error('Error liking the blog post:', error);
-        }
-    };
+        <p>
+          Thoughts, experiences and knowledge from my
+          continuous learning journey.
+        </p>
 
-    const handleNewBlogSubmit = (event) => {
-        event.preventDefault(); // Prevent form from refreshing the page
-        const today = new Date();
-        const date = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-
-
-        const likes = 0
-        axios.post("http://localhost:5000/api/blogs", { newTitle, date, newContent, likes }).then((res) => {
-            console.log(res.data)
-
-            axios.get("http://localhost:5000/api/blogs").then((res) => {
-                console.log(res.data)
-                setBlogs(res.data)
-            }).catch(() => {
-                console.log("Error fetching data")
-            })
-
-        });
-
-
-
-
-        setNewTitle('');
-        setNewContent('');
-    };
-
-    return (
-        <div className="blog-section py-14">
-            <h2 className="text-center text-5xl font-bold mb-14">Latest  <span className='text-orange-400'>Blogs</span> 📚</h2>
-
-            {/* Blog creation form */}
-            <div className="blog-creation-form mb-8" style={{ width: "80%", margin: "auto" }}>
-                <form onSubmit={handleNewBlogSubmit} className="flex flex-col gap-4">
-                    <input
-                        type="text"
-                        placeholder="Blog Title"
-                        value={newTitle}
-                        onChange={(e) => setNewTitle(e.target.value)}
-                        className="p-2 border rounded"
-                        required
-                    />
-                    <textarea
-                        placeholder="Blog Content"
-                        value={newContent}
-                        onChange={(e) => setNewContent(e.target.value)}
-                        className="p-2 border rounded"
-                        rows="4"
-                        required
-                    />
-                    <button type="submit" className="bg-orange-400 text-white p-2 rounded hover:bg-orange-600">
-                        Add Blog
-                    </button>
-                </form>
-            </div>
-
-            <div className="blogs-container grid grid-cols-1 md:grid-cols-2 gap-6 container mx-auto px-4">
-                {blogs.map((blog) => (
-                    <div key={blog._id} className="blog-post mb-8 p-6 bg-white shadow-lg rounded-lg">
-                        <h3 className="blog-title font-semibold text-2xl text-gray-800 mb-3">{blog.newTitle}</h3>
-                        <p className="blog-date text-gray-400 text-sm mb-4">{blog.date}</p>
-                        <p className="blog-content text-gray-600 mb-4">{blog.newContent}</p>
-                        <span className="text-blue-500 cursor-pointer" onClick={() => handleLike(blog._id)}>Like</span>
-                        <span className="ml-2">{blog.likes} Likes</span>
-                    </div>
-                ))}
-            </div>
-
-            <Footer/>
+        <div className="blogs-hero-bottom">
+          <span>DISCOVER SOMETHING NEW</span>
+          <span className="blogs-scroll">SCROLL TO EXPLORE ↓</span>
         </div>
-    );
+      </section>
+
+      <section className="blogs-content">
+        <div className="blogs-section-heading">
+          <div>
+            <span className="blogs-mini-label">THE COLLECTION</span>
+            <h2>Latest Articles<span>.</span></h2>
+          </div>
+
+          <div className="blogs-count">
+            <span>{blogs.length.toString().padStart(2, "0")}</span>
+            <small>ARTICLES</small>
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="blogs-loading">
+            <div className="blogs-spinner"></div>
+            <p>Loading amazing stories...</p>
+          </div>
+        ) : blogs.length === 0 ? (
+          <div className="blogs-empty">
+            <div className="empty-icon">✦</div>
+            <h3>No stories yet.</h3>
+            <p>New articles will appear here soon. Stay tuned!</p>
+          </div>
+        ) : (
+          <div className="modern-blogs-grid">
+            {blogs.map((blog, index) => (
+              <article className="modern-blog-card" key={blog._id}>
+                <div className="blog-card-top">
+                  <span className="blog-number">
+                    ARTICLE / {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="blog-card-symbol">✳</span>
+                </div>
+
+                <div className="blog-card-content">
+                  <span className="blog-card-category">
+                    PERSONAL BLOG
+                  </span>
+
+                  <h3>{blog.newTitle}</h3>
+
+                  <p className="blog-card-date">
+                    <span>◷</span> {blog.date}
+                  </p>
+
+                  <p className="blog-card-description">
+                    {blog.newContent}
+                  </p>
+                </div>
+
+                <div className="blog-card-footer">
+                  <span className="blog-read-label">
+                    SHARED WITH PASSION
+                  </span>
+
+                  <button
+                    className="blog-like-button"
+                    onClick={() => handleLike(blog._id)}
+                    aria-label="Like this blog"
+                  >
+                    <span className="like-heart">♥</span>
+                    <span>Like</span>
+                    <span className="like-count">
+                      {blog.likes || 0}
+                    </span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <div className="blogs-bottom-text">
+        <span>✦</span> KEEP LEARNING. KEEP CREATING.
+      </div>
+
+      <Footer />
+    </div>
+  );
 }
 
-export default Blogs
+export default Blogs;
