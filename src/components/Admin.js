@@ -4,7 +4,7 @@ import { auth } from "../config/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 import "./Admin.css";
 
-const API = "http://localhost:5000/api/blogs";
+const API = "https://blog-portfolio-backend-1.onrender.com/api/blogs";
 const ADMIN_EMAIL = "gkarthika117@gmail.com";
 
 function Admin() {
